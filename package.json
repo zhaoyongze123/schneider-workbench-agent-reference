@@ -1,0 +1,46 @@
+{
+  "name": "schneider-workbench-agent-reference",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference engineering rebuild of Schneider Smart Campus Energy & Carbon Agent on Basilos Workbench SDK",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "export:contract": "npm run build && node scripts/export-contract.mjs --output docs/openapi-contract.json",
+    "verify:manifest": "npm run build && node scripts/verify-plugin-manifest.mjs",
+    "eval": "npm run build && node scripts/run-evaluation.mjs",
+    "start": "npm run build && node dist/main.js"
+  },
+  "dependencies": {
+    "@basilos-ai/workbench-sdk": "file:vendor/basilos-ai-workbench-sdk-0.1.0-beta.9.tgz",
+    "@nestjs/common": "11.2.10",
+    "@nestjs/core": "11.2.10",
+    "@nestjs/platform-express": "11.2.10",
+    "better-sqlite3": "^11.10.0",
+    "drizzle-orm": "^0.44.0",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "yaml": "^2.9.1",
+    "zod": "^3.25.0",
+    "zod-to-json-schema": "3.25.0"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.2.10",
+    "@swc/core": "^1.11.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.0",
+    "@types/supertest": "^6.0.3",
+    "jose": "^6.2.17",
+    "supertest": "^7.1.0",
+    "typescript": "5.9.3",
+    "unplugin-swc": "^1.5.0",
+    "vitest": "^3.2.0"
+  }
+}

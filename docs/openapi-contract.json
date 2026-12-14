@@ -1,0 +1,634 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Schneider Smart Campus Agent API (Reference Rebuild)",
+    "version": "schneider.campus.v1"
+  },
+  "paths": {
+    "/api/actions/campus/events": {
+      "post": {
+        "operationId": "schneider.campus.context.events",
+        "summary": "查询授权建筑在指定时间窗内的设备故障/运维/加班事件及气象摘要",
+        "x-workbench-scopes": [
+          "campus:read"
+        ],
+        "x-workbench-identities": [
+          "user_delegated"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "buildingId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "from": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "to": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  }
+                },
+                "required": [
+                  "buildingId",
+                  "from",
+                  "to"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功返回结构化业务结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数校验失败"
+          },
+          "401": {
+            "description": "Workbench 网关 JWT 验签失败"
+          },
+          "403": {
+            "description": "缺少委托用户、Scope 或建筑 ACL 权限"
+          },
+          "404": {
+            "description": "目标建筑或资源不存在"
+          },
+          "413": {
+            "description": "响应超出上下文预算限制"
+          }
+        },
+        "x-workbench-action": "schneider.campus.context.events",
+        "x-workbench-required-scopes": [
+          "campus:read"
+        ],
+        "x-workbench-identity-modes": [
+          "user_delegated"
+        ]
+      }
+    },
+    "/api/actions/campus/resolve": {
+      "post": {
+        "operationId": "schneider.campus.resolve",
+        "summary": "按名称或别名解析授权建筑唯一标识与计量点列表",
+        "x-workbench-scopes": [
+          "campus:read"
+        ],
+        "x-workbench-identities": [
+          "user_delegated"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功返回结构化业务结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数校验失败"
+          },
+          "401": {
+            "description": "Workbench 网关 JWT 验签失败"
+          },
+          "403": {
+            "description": "缺少委托用户、Scope 或建筑 ACL 权限"
+          },
+          "404": {
+            "description": "目标建筑或资源不存在"
+          },
+          "413": {
+            "description": "响应超出上下文预算限制"
+          }
+        },
+        "x-workbench-action": "schneider.campus.resolve",
+        "x-workbench-required-scopes": [
+          "campus:read"
+        ],
+        "x-workbench-identity-modes": [
+          "user_delegated"
+        ]
+      }
+    },
+    "/api/actions/carbon/summary": {
+      "post": {
+        "operationId": "schneider.carbon.summary",
+        "summary": "按区域电网与燃料因子计算授权建筑 Scope 1 + Scope 2 碳排放",
+        "x-workbench-scopes": [
+          "carbon:read"
+        ],
+        "x-workbench-identities": [
+          "user_delegated"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "buildingId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "from": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "to": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  }
+                },
+                "required": [
+                  "buildingId",
+                  "from",
+                  "to"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功返回结构化业务结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数校验失败"
+          },
+          "401": {
+            "description": "Workbench 网关 JWT 验签失败"
+          },
+          "403": {
+            "description": "缺少委托用户、Scope 或建筑 ACL 权限"
+          },
+          "404": {
+            "description": "目标建筑或资源不存在"
+          },
+          "413": {
+            "description": "响应超出上下文预算限制"
+          }
+        },
+        "x-workbench-action": "schneider.carbon.summary",
+        "x-workbench-required-scopes": [
+          "carbon:read"
+        ],
+        "x-workbench-identity-modes": [
+          "user_delegated"
+        ]
+      }
+    },
+    "/api/actions/energy/anomalies": {
+      "post": {
+        "operationId": "schneider.energy.anomalies",
+        "summary": "基于 Z-score 检测异常高能耗日并关联设备事件与气象事实",
+        "x-workbench-scopes": [
+          "energy:read"
+        ],
+        "x-workbench-identities": [
+          "user_delegated"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "buildingId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "energyType": {
+                    "type": "string",
+                    "enum": [
+                      "electricity",
+                      "water",
+                      "gas"
+                    ],
+                    "default": "electricity"
+                  },
+                  "from": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "to": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "zScoreThreshold": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 5,
+                    "default": 1.8
+                  }
+                },
+                "required": [
+                  "buildingId",
+                  "from",
+                  "to"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功返回结构化业务结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数校验失败"
+          },
+          "401": {
+            "description": "Workbench 网关 JWT 验签失败"
+          },
+          "403": {
+            "description": "缺少委托用户、Scope 或建筑 ACL 权限"
+          },
+          "404": {
+            "description": "目标建筑或资源不存在"
+          },
+          "413": {
+            "description": "响应超出上下文预算限制"
+          }
+        },
+        "x-workbench-action": "schneider.energy.anomalies",
+        "x-workbench-required-scopes": [
+          "energy:read"
+        ],
+        "x-workbench-identity-modes": [
+          "user_delegated"
+        ]
+      }
+    },
+    "/api/actions/energy/compare": {
+      "post": {
+        "operationId": "schneider.energy.compare",
+        "summary": "计算授权建筑本期与基准期用能总量、环比变化、分项拆解及面积强度",
+        "x-workbench-scopes": [
+          "energy:read"
+        ],
+        "x-workbench-identities": [
+          "user_delegated"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "buildingId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "energyType": {
+                    "type": "string",
+                    "enum": [
+                      "electricity",
+                      "water",
+                      "gas"
+                    ],
+                    "default": "electricity"
+                  },
+                  "currentFrom": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "currentTo": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "baselineFrom": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "baselineTo": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "includeDailySeries": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "required": [
+                  "buildingId",
+                  "currentFrom",
+                  "currentTo",
+                  "baselineFrom",
+                  "baselineTo"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功返回结构化业务结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数校验失败"
+          },
+          "401": {
+            "description": "Workbench 网关 JWT 验签失败"
+          },
+          "403": {
+            "description": "缺少委托用户、Scope 或建筑 ACL 权限"
+          },
+          "404": {
+            "description": "目标建筑或资源不存在"
+          },
+          "413": {
+            "description": "响应超出上下文预算限制"
+          }
+        },
+        "x-workbench-action": "schneider.energy.compare",
+        "x-workbench-required-scopes": [
+          "energy:read"
+        ],
+        "x-workbench-identity-modes": [
+          "user_delegated"
+        ]
+      }
+    },
+    "/api/actions/knowledge/search": {
+      "post": {
+        "operationId": "schneider.knowledge.search",
+        "summary": "检索受建筑 ACL 约束的能碳制度、冷机运维手册与排放标准片段",
+        "x-workbench-scopes": [
+          "knowledge:read"
+        ],
+        "x-workbench-identities": [
+          "user_delegated"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "ems_policy",
+                      "hvac_manual",
+                      "meter_spec",
+                      "carbon_standard"
+                    ]
+                  },
+                  "buildingId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "topK": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10,
+                    "default": 3
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功返回结构化业务结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数校验失败"
+          },
+          "401": {
+            "description": "Workbench 网关 JWT 验签失败"
+          },
+          "403": {
+            "description": "缺少委托用户、Scope 或建筑 ACL 权限"
+          },
+          "404": {
+            "description": "目标建筑或资源不存在"
+          },
+          "413": {
+            "description": "响应超出上下文预算限制"
+          }
+        },
+        "x-workbench-action": "schneider.knowledge.search",
+        "x-workbench-required-scopes": [
+          "knowledge:read"
+        ],
+        "x-workbench-identity-modes": [
+          "user_delegated"
+        ]
+      }
+    },
+    "/api/actions/report/generate": {
+      "post": {
+        "operationId": "schneider.report.generate",
+        "summary": "生成授权建筑的能碳对比、异常归因与碳排放结构化报告",
+        "x-workbench-scopes": [
+          "report:read"
+        ],
+        "x-workbench-identities": [
+          "user_delegated"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "buildingId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "currentFrom": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "currentTo": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "baselineFrom": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "baselineTo": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  }
+                },
+                "required": [
+                  "buildingId",
+                  "currentFrom",
+                  "currentTo",
+                  "baselineFrom",
+                  "baselineTo"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功返回结构化业务结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数校验失败"
+          },
+          "401": {
+            "description": "Workbench 网关 JWT 验签失败"
+          },
+          "403": {
+            "description": "缺少委托用户、Scope 或建筑 ACL 权限"
+          },
+          "404": {
+            "description": "目标建筑或资源不存在"
+          },
+          "413": {
+            "description": "响应超出上下文预算限制"
+          }
+        },
+        "x-workbench-action": "schneider.report.generate",
+        "x-workbench-required-scopes": [
+          "report:read"
+        ],
+        "x-workbench-identity-modes": [
+          "user_delegated"
+        ]
+      }
+    }
+  },
+  "x-workbench-scopes": [
+    {
+      "code": "campus:read",
+      "name": "查询授权园区建筑、计量点、设备事件与气象上下文",
+      "supportedIdentityModes": [
+        "user_delegated"
+      ]
+    },
+    {
+      "code": "carbon:read",
+      "name": "查询授权建筑的范围一/范围二碳排放核算与因子溯源",
+      "supportedIdentityModes": [
+        "user_delegated"
+      ]
+    },
+    {
+      "code": "energy:read",
+      "name": "查询授权建筑的能耗对比、分项拆解与异常检测",
+      "supportedIdentityModes": [
+        "user_delegated"
+      ]
+    },
+    {
+      "code": "knowledge:read",
+      "name": "检索园区运维手册、能碳制度与受控知识库文档",
+      "supportedIdentityModes": [
+        "user_delegated"
+      ]
+    },
+    {
+      "code": "report:read",
+      "name": "生成授权建筑的能碳分析结构化报告",
+      "supportedIdentityModes": [
+        "user_delegated"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+schemaVersion: 2
+kind: app
+variables:
+  base: https://schneider-campus.workbench.aos.work
+actions:
+  - key: schneider.campus.resolve
+    name: 解析授权园区建筑标识
+    description: 按建筑名称或别名检索用户有权限访问的建筑唯一标识与计量点列表。
+    method: POST
+    url: "{{base}}/api/actions/campus/resolve"
+    identityMode: user_delegated
+    risk: read
+    requiredScopes:
+      - campus:read
+    input:
+      query:
+        type: string
+        required: true
+    body:
+      query: "{{input.query}}"
+
+  - key: schneider.campus.context.events
+    name: 查询建筑设备事件与气象上下文
+    description: 获取指定建筑在时间窗内的设备故障、维保、加班事件及园区气象摘要，用于区分客观事实与推测。
+    method: POST
+    url: "{{base}}/api/actions/campus/events"
+    identityMode: user_delegated
+    risk: read
+    requiredScopes:
+      - campus:read
+    input:
+      buildingId:
+        type: string
+        required: true
+      from:
+        type: string
+        required: true
+      to:
+        type: string
+        required: true
+    body:
+      buildingId: "{{input.buildingId}}"
+      from: "{{input.from}}"
+      to: "{{input.to}}"
+
+  - key: schneider.energy.compare
+    name: 对比建筑能耗环比与分项拆解
+    description: 确定性计算本期与基准期的用能总量、日均、环比变化率、面积强度及暖通/照明/插座分项拆解。
+    method: POST
+    url: "{{base}}/api/actions/energy/compare"
+    identityMode: user_delegated
+    risk: read
+    requiredScopes:
+      - energy:read
+    input:
+      buildingId:
+        type: string
+        required: true
+      energyType:
+        type: string
+        enum: [electricity, water, gas]
+        default: electricity
+      currentFrom:
+        type: string
+        required: true
+      currentTo:
+        type: string
+        required: true
+      baselineFrom:
+        type: string
+        required: true
+      baselineTo:
+        type: string
+        required: true
+      includeDailySeries:
+        type: boolean
+        default: false
+    body:
+      buildingId: "{{input.buildingId}}"
+      energyType: "{{input.energyType}}"
+      currentFrom: "{{input.currentFrom}}"
+      currentTo: "{{input.currentTo}}"
+      baselineFrom: "{{input.baselineFrom}}"
+      baselineTo: "{{input.baselineTo}}"
+      includeDailySeries: "{{input.includeDailySeries}}"
+
+  - key: schneider.energy.anomalies
+    name: 检测建筑异常能耗日并关联证据
+    description: 基于 Z-score 识别异常高能耗日期，并自动关联同期设备事件与气象度日事实。
+    method: POST
+    url: "{{base}}/api/actions/energy/anomalies"
+    identityMode: user_delegated
+    risk: read
+    requiredScopes:
+      - energy:read
+    input:
+      buildingId:
+        type: string
+        required: true
+      energyType:
+        type: string
+        enum: [electricity, water, gas]
+        default: electricity
+      from:
+        type: string
+        required: true
+      to:
+        type: string
+        required: true
+      zScoreThreshold:
+        type: number
+        default: 1.8
+    body:
+      buildingId: "{{input.buildingId}}"
+      energyType: "{{input.energyType}}"
+      from: "{{input.from}}"
+      to: "{{input.to}}"
+      zScoreThreshold: "{{input.zScoreThreshold}}"
+
+  - key: schneider.carbon.summary
+    name: 核算建筑范围一与范围二碳排放
+    description: 按区域电网与燃料排放因子确定性计算 Scope 1 + Scope 2 排放量及排放因子溯源。
+    method: POST
+    url: "{{base}}/api/actions/carbon/summary"
+    identityMode: user_delegated
+    risk: read
+    requiredScopes:
+      - carbon:read
+    input:
+      buildingId:
+        type: string
+        required: true
+      from:
+        type: string
+        required: true
+      to:
+        type: string
+        required: true
+    body:
+      buildingId: "{{input.buildingId}}"
+      from: "{{input.from}}"
+      to: "{{input.to}}"
+
+  - key: schneider.knowledge.search
+    name: 检索受控园区知识库与运维手册
+    description: 基于 SQLite FTS5 与建筑 ACL 过滤检索冷机运维手册、能碳规范与排放口径文档。
+    method: POST
+    url: "{{base}}/api/actions/knowledge/search"
+    identityMode: user_delegated
+    risk: read
+    requiredScopes:
+      - knowledge:read
+    input:
+      query:
+        type: string
+        required: true
+      category:
+        type: string
+        enum: [ems_policy, hvac_manual, meter_spec, carbon_standard]
+      buildingId:
+        type: string
+      topK:
+        type: integer
+        default: 3
+    body:
+      query: "{{input.query}}"
+      category: "{{input.category}}"
+      buildingId: "{{input.buildingId}}"
+      topK: "{{input.topK}}"
+
+  - key: schneider.report.generate
+    name: 生成建筑能碳分析结构化报告
+    description: 汇总能耗环比、异常归因与碳排放核算结果，输出可审计的 JSON 与 Markdown 报告。
+    method: POST
+    url: "{{base}}/api/actions/report/generate"
+    identityMode: user_delegated
+    risk: read
+    requiredScopes:
+      - report:read
+    input:
+      buildingId:
+        type: string
+        required: true
+      currentFrom:
+        type: string
+        required: true
+      currentTo:
+        type: string
+        required: true
+      baselineFrom:
+        type: string
+        required: true
+      baselineTo:
+        type: string
+        required: true
+    body:
+      buildingId: "{{input.buildingId}}"
+      currentFrom: "{{input.currentFrom}}"
+      currentTo: "{{input.currentTo}}"
+      baselineFrom: "{{input.baselineFrom}}"
+      baselineTo: "{{input.baselineTo}}"

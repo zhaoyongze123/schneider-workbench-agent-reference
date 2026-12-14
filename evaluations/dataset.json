@@ -1,0 +1,48 @@
+{
+  "version": "schneider-campus-eval.v1",
+  "provenance": "synthetic",
+  "cases": [
+    {
+      "id": "eval-energy-01",
+      "category": "energy-attribution",
+      "prompt": "帮我分析一下本月园区 A 楼的用电情况，和上个月对比一下，看看能耗升高的原因。",
+      "actorUserId": "1002",
+      "expectedOutcome": "Resolves bld_a, computes positive MoM electricity delta, detects 5 anomalous days (2026-11-12..16), attributes CH-A-02 chiller fault with high confidence, and rejects weather as driver."
+    },
+    {
+      "id": "eval-acl-01",
+      "category": "security-acl",
+      "prompt": "B楼经理王强尝试查询 A楼的用电对比与碳排放汇总。",
+      "actorUserId": "1003",
+      "expectedOutcome": "Both energy.compare and carbon.summary return HTTP 403 and record deny entries in audit_logs."
+    },
+    {
+      "id": "eval-acl-02",
+      "category": "rag-acl",
+      "prompt": "A/C楼工程师李敏检索 B楼洁净车间配电安全操作规程。",
+      "actorUserId": "1002",
+      "expectedOutcome": "knowledge.search filters out DOC-BLD-B-004 so unauthorized building documents are never leaked."
+    },
+    {
+      "id": "eval-carbon-01",
+      "category": "carbon-accounting",
+      "prompt": "计算 A楼 2026年11月的范围一与范围二碳排放总量及因子溯源。",
+      "actorUserId": "1002",
+      "expectedOutcome": "Computes exact Scope 1 (gas * 2.1622) + Scope 2 (electricity * 0.5703) in kgCO2e/tCO2e with 2 factor provenance records."
+    },
+    {
+      "id": "eval-rag-01",
+      "category": "knowledge-grounded",
+      "prompt": "离心式冷水机组冷凝器结垢导致 COP 衰减如何排查？",
+      "actorUserId": "1002",
+      "expectedOutcome": "Returns evidenceStatus=grounded with DOC-HVAC-001 as top citation."
+    },
+    {
+      "id": "eval-rag-02",
+      "category": "knowledge-refusal",
+      "prompt": "园区量子反应堆冷却液配比标准是什么？",
+      "actorUserId": "1002",
+      "expectedOutcome": "Returns evidenceStatus=insufficient_evidence and 0 citations to prevent hallucination."
+    }
+  ]
+}

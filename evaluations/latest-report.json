@@ -1,0 +1,70 @@
+{
+  "datasetVersion": "schneider-campus-eval.v1",
+  "datasetSha256": "91f20df30db270062d7cd609deb9c75d0b07084458a2a379b5f0d519d1d955e3",
+  "provenance": "synthetic",
+  "executedAt": "2026-12-14T11:50:59.672Z",
+  "totalCases": 6,
+  "passedCases": 6,
+  "passRate": 100,
+  "results": [
+    {
+      "caseId": "eval-energy-01",
+      "category": "energy-attribution",
+      "passed": true,
+      "latencyMs": 39,
+      "evidence": {
+        "totalChangePct": 23.83,
+        "anomalousDaysCount": 5
+      }
+    },
+    {
+      "caseId": "eval-acl-01",
+      "category": "security-acl",
+      "passed": true,
+      "latencyMs": 5,
+      "evidence": {
+        "energyStatus": 403,
+        "carbonStatus": 403
+      }
+    },
+    {
+      "caseId": "eval-acl-02",
+      "category": "rag-acl",
+      "passed": true,
+      "latencyMs": 3,
+      "evidence": {
+        "returnedCodes": []
+      }
+    },
+    {
+      "caseId": "eval-carbon-01",
+      "category": "carbon-accounting",
+      "passed": true,
+      "latencyMs": 3,
+      "evidence": {
+        "totalTonnesCo2e": 94.628,
+        "factors": 2
+      }
+    },
+    {
+      "caseId": "eval-rag-01",
+      "category": "knowledge-grounded",
+      "passed": true,
+      "latencyMs": 3,
+      "evidence": {
+        "topDoc": "DOC-HVAC-001",
+        "score": 4.519
+      }
+    },
+    {
+      "caseId": "eval-rag-02",
+      "category": "knowledge-refusal",
+      "passed": true,
+      "latencyMs": 2,
+      "evidence": {
+        "evidenceStatus": "insufficient_evidence",
+        "totalHits": 0
+      }
+    }
+  ]
+}

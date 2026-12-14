@@ -1,0 +1,7 @@
+packageId: schneider-campus-agent
+version: 1.0.0
+schemaVersion: 2
+skills:
+  - campus-energy-analysis
+  - campus-carbon-accounting
+  - campus-knowledge-qa
